@@ -632,8 +632,10 @@ Coisas em que você vai tropeçar. Estão aqui de propósito — um README que e
 
 - `xlsx` (em `scripts/extract-xlsx-templates.ts`) não está declarado no `package.json`; o script
   fica fora do typecheck.
-- `whatsapp-web.js` (caminho legado) puxa um Chromium no `npm ci`; o CI pula esse download com
-  `PUPPETEER_SKIP_DOWNLOAD`, o deploy do Railway ainda baixa.
+- `whatsapp-web.js` (caminho legado) puxa um Chromium no `npm ci`. O CI e o deploy do Railway
+  pulam esse download com `PUPPETEER_SKIP_DOWNLOAD`, e o `nixpacks.toml` zera o `aptPkgs` que o
+  Nixpacks adicionaria ao ver "puppeteer" no lockfile (Chromium + bibliotecas via apt). O servidor
+  Twilio de producao nao usa navegador.
 
 **Chatbot**
 
