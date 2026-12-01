@@ -153,4 +153,28 @@ assert.match(tableContent, /overflow-x-auto/, 'modal deve permitir scroll horizo
 assert.match(tableContent, /buildEngenheirosExecucao/, 'modal deve usar o helper de agrupamento')
 assert.match(tableContent, /searchScore/, 'modal deve ter busca por campos relevantes')
 
+// Botao de tela cheia na aba Engenheiros > Em execucao: abre o modal em tela cheia
+// levando a busca digitada na aba.
+assert.match(
+  tableContent,
+  /onAbrirTelaCheia\?: \(busca: string\) => void/,
+  'o quadro deve aceitar onAbrirTelaCheia recebendo a busca atual'
+)
+const ramoEmbutido = tableContent.slice(tableContent.indexOf('if (embutido)'))
+assert.match(
+  ramoEmbutido,
+  /<CardAction>[\s\S]*?onAbrirTelaCheia\(searchTerm\)[\s\S]*?<\/CardAction>/,
+  'o quadro embutido deve ter o botao de tela cheia no cabecalho, mandando a busca atual'
+)
+assert.match(
+  ramoEmbutido,
+  /aria-label="Abrir quadro em tela cheia"[\s\S]*?<Maximize2/,
+  'o botao de tela cheia deve ter rotulo acessivel e o icone Maximize2'
+)
+assert.match(
+  dashboardClientContent,
+  /<EngenheirosExecucaoTable\s+embutido[\s\S]*?onAbrirTelaCheia=\{\(busca\) => abrirEngenheirosExecucao\(busca, true\)\}/,
+  'a aba Em execucao deve abrir o modal em tela cheia com a busca da aba'
+)
+
 console.log('test-dashboard-engenheiros-execucao: OK')
