@@ -708,8 +708,7 @@ export default function DashboardClient() {
                   isOpen
                   onClose={() => {}}
                   projetos={projetos}
-                  fullscreen={false}
-                  onToggleFullscreen={() => abrirEngenheirosExecucao(buscaEngenheirosExecucao, true)}
+                  onAbrirTelaCheia={(busca) => abrirEngenheirosExecucao(busca, true)}
                   buscaInicial={buscaEngenheirosExecucao}
                 />
               </TabsContent>

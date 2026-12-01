@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useMemo, useEffect } from 'react'
-import { AlertTriangle, Search } from 'lucide-react'
+import { AlertTriangle, Maximize2, Search } from 'lucide-react'
 import {
   buildEngenheirosExecucao,
   type EngenheiroExecucaoGroup,
@@ -11,7 +11,8 @@ import { searchScore } from '@/lib/search'
 import ModalShell from '@/components/ModalShell'
 import { formatarDataBR } from '@/lib/datas'
 import { cn } from '@/lib/utils'
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 
 interface EngenheirosExecucaoTableProps {
@@ -25,6 +26,8 @@ interface EngenheirosExecucaoTableProps {
   buscaInicial?: string
   // Embutido: o mesmo quadro dentro de um card na pagina, sem ModalShell.
   embutido?: boolean
+  // Embutido: botao que abre o quadro em tela cheia (modal), levando a busca digitada.
+  onAbrirTelaCheia?: (busca: string) => void
 }
 
 const semAcao = () => {}
@@ -61,6 +64,7 @@ export default function EngenheirosExecucaoTable({
   onToggleFullscreen,
   buscaInicial = '',
   embutido = false,
+  onAbrirTelaCheia,
 }: EngenheirosExecucaoTableProps) {
   const [searchTerm, setSearchTerm] = React.useState('')
 
@@ -235,6 +239,21 @@ export default function EngenheirosExecucaoTable({
         <CardHeader className="border-b py-4">
           <CardTitle>Engenheiros em execução</CardTitle>
           <CardDescription className="tabular-nums">{resumo}</CardDescription>
+          {onAbrirTelaCheia && (
+            <CardAction>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => onAbrirTelaCheia(searchTerm)}
+                aria-label="Abrir quadro em tela cheia"
+                title="Abrir em tela cheia"
+              >
+                <Maximize2 />
+                Tela cheia
+              </Button>
+            </CardAction>
+          )}
         </CardHeader>
         <div className="border-b bg-muted/40 px-5 py-3">{busca}</div>
         {quadro}
