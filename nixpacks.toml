@@ -3,6 +3,15 @@
 
 [phases.setup]
 nixPkgs = ["nodejs_20"]
+# O Nixpacks ve "puppeteer" no package-lock (vem do whatsapp-web.js, caminho legado
+# usado so localmente) e instala Chromium + 11 bibliotecas via apt. O servidor Twilio
+# de producao nao usa navegador, e esse apt-get derrubou o deploy em 01/12/2026
+# (espelhos do Ubuntu inacessiveis). Lista vazia substitui a lista automatica.
+aptPkgs = []
+
+[variables]
+# Mesmo motivo: o npm ci nao baixa o Chrome do puppeteer (o CI ja faz assim).
+PUPPETEER_SKIP_DOWNLOAD = "true"
 
 [phases.install]
 cmds = ["npm ci"]
